@@ -53,7 +53,7 @@ RUN set -xe; \
       --openssldir=/usr/local/openssl \
       --libdir=/usr/local/openssl/lib \
       -Wl,-rpath,/usr/local/openssl/lib && \
-  make && \
+  make -j"$(nproc)" && \
   make install_sw && \
   apk del --no-cache .build-deps && \
 #  pkill -9 gpg-agent && \
@@ -104,7 +104,7 @@ RUN set -xe; \
       --disable-samples \
       --disable-debug-mode \
       --enable-gcc-hardening && \
-    make && \
+    make -j"$(nproc)" && \
     make install && \
     apk del --no-cache .build-deps && \
     ##pkill -9 gpg-agent && \
@@ -180,7 +180,7 @@ RUN set -xe; \
     --enable-tfo-client \
     --enable-pie \
     --enable-relro-now && \
-  make && \
+  make -j"$(nproc)" && \
   make install && \
   apk del --no-cache .build-deps && \
   mkdir -p \
