@@ -29,7 +29,7 @@ stages:
         containerRegistry: 'private registry'
         repository: 'unbound'
         #workingDirectory: '$(Build.SourcesDirectory)/src 
-        buildContext: '$(Build.Repository.LocalPath)'
-        dockerfile: '$(Build.SourcesDirectory)/Alpine/1.18.0/Dockerfile'
+        buildContext: '$(Build.SourcesDirectory)/Alpine/1.26.3'
+        dockerfile: '$(Build.SourcesDirectory)/Alpine/1.26.3/Dockerfile'
         tags: |
           latest
